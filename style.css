@@ -1,0 +1,98 @@
+/* Colours: blue and red are those of my MATLAB figures */
+:root {
+  --blue: #0072bd;
+  --red: #a2142f;
+  --grey: #a9b3bd;
+  --ink: #17212b;
+  --soft: #55626f;
+  --left: 13rem;
+}
+
+/* Page and text */
+* { box-sizing: border-box; margin: 0; }
+body {
+  max-width: 70rem;
+  margin: auto;
+  padding: 1.5rem;
+  color: var(--ink);
+  background: white;
+  font: 1.0625rem/1.6 "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+h1, h2, h3, b { font-weight: 600; }
+h1 { font-size: clamp(2.6rem, 6vw, 4rem); line-height: 1.1; letter-spacing: -0.02em; }
+h2 { font-size: 1.7rem; margin: 5rem 0 2rem; }
+h3 { font-size: 1.15rem; }
+p, figcaption { color: var(--soft); max-width: 40rem; }
+b { color: var(--ink); }
+a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { color: var(--red); }
+
+/* Links in a row */
+nav, .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; }
+nav a { color: var(--soft); text-decoration: none; }
+
+/* Introduction */
+header { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 4rem; align-items: end; padding-top: 2.5rem; }
+header p { margin-top: 1.4rem; }
+.lead { color: var(--ink); font-size: 1.6rem; line-height: 1.35; text-wrap: balance; }
+figcaption { font-size: 0.85rem; text-align: center; }
+
+/* Drawings */
+svg { display: block; width: 100%; }
+path, circle { fill: none; stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+text { fill: var(--soft); font-size: 11px; text-anchor: middle; }
+.digit { fill: var(--blue); font-size: 18px; font-weight: 600; }
+.ink { stroke: var(--ink); }
+.grey { stroke: var(--grey); }
+.blue { stroke: var(--blue); }
+.red { stroke: var(--red); }
+circle.blue { fill: var(--blue); }
+circle.red { fill: var(--red); }
+
+/* Two voices and a brain */
+#voices { position: relative; margin-top: 1.5rem; }
+#voices svg { height: clamp(13rem, 45vw, 23.75rem); mask-image: linear-gradient(90deg, transparent 7%, black 14%, black 93%, transparent); }
+#voices figcaption { max-width: 48rem; padding-top: 0.5rem; text-align: left; }
+#voices text { font-size: 14px; text-anchor: start; }
+#in0, #in1 { transition: opacity 0.4s; }
+[data-attended="0"] #in1, [data-attended="1"] #in0 { opacity: 0.35; }
+[data-attended="0"] .attended { stroke: var(--blue); }
+[data-attended="1"] .attended { stroke: var(--red); }
+.casing { stroke: white; stroke-width: 7; }
+#sites circle { stroke: white; }
+
+/* Buttons */
+button { padding: 0.15rem 0.9rem; font: inherit; font-size: 0.9rem; color: var(--soft); background: white; border: 1px solid; border-radius: 2rem; cursor: pointer; }
+.pick { position: absolute; left: 0; transform: translateY(-50%); }
+#pause { position: absolute; right: 0; bottom: 0; }
+#pick0 { top: 8.75rem; color: var(--blue); }
+#pick1 { top: 15rem; color: var(--red); }
+#pick0[aria-pressed="true"] { color: white; background: var(--blue); border-color: var(--blue); }
+#pick1[aria-pressed="true"] { color: white; background: var(--red); border-color: var(--red); }
+
+/* Research: figure on the left, text on the right */
+article { display: grid; grid-template-columns: var(--left) 1fr; gap: 3rem; align-items: center; margin-bottom: 3rem; }
+
+/* Lists: the labels are the ticks of a vertical axis */
+ul { list-style: none; padding: 0; }
+li { position: relative; margin-left: var(--left); padding: 0 0 1.6rem 3rem; border-left: 1px solid var(--grey); }
+li p { font-size: 0.95rem; max-width: none; }
+li > a { text-decoration: none; }
+li > a:hover { text-decoration: underline; }
+li span { position: absolute; right: 100%; padding-right: 1.4rem; color: var(--soft); line-height: 1.7rem; white-space: nowrap; }
+li span::after { content: ""; position: absolute; right: 0; top: 0.85rem; width: 0.7rem; border-top: 1px solid var(--grey); }
+
+/* Phones */
+@media (max-width: 56rem) {
+  :root { --left: 4.6rem; }
+  nav { gap: 0.5rem 0.7rem; font-size: 0.85rem; }
+  header, article { grid-template-columns: 1fr; gap: 1.5rem; }
+  article svg { max-width: 15rem; }
+  #voices { margin: 1.5rem -1.5rem 0; padding: 0 1.5rem; }
+  #voices svg { width: calc(100% + 3rem); margin: 0 -1.5rem 1rem; mask-image: none; }
+  #voices text { display: none; }
+  #in0, #in1 { stroke-width: 1.2; }
+  .pick, #pause { position: static; transform: none; margin: 0 0.5rem 0.5rem 0; }
+  li { padding-left: 1.2rem; }
+  li span { padding-right: 0.9rem; font-size: 0.8rem; }
+}

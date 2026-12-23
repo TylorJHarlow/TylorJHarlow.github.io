@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tylor J. Harlow</title>
+  <meta name="description" content="Neuroscientist studying how the brain follows one voice when other sounds compete with it, with intracranial recordings and EEG.">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="voices.js" defer></script>
+</head>
+<body>
+
+<nav>
+  <a href="#research">Research</a>
+  <a href="#papers">Papers</a>
+  <a href="#software">Software</a>
+  <a href="#talks">Talks</a>
+  <a href="#background">Background</a>
+</nav>
+
+<!-- Introduction -->
+<header>
+  <div>
+    <h1>Tylor J. Harlow</h1>
+    <p class="lead">I study how the brain follows one voice when other sounds compete with it.</p>
+  </div>
+  <div>
+    <p>I am a postdoc in the Human Brain Mapping Lab at the Feinstein Institutes for Medical Research. I study auditory attention with recordings made inside the brain (intracranial EEG, or iEEG). My PhD work used EEG from outside the head.</p>
+    <p class="links">
+      <a href="mailto:tylor.harlow@uconn.edu">Email</a>
+      <a href="https://github.com/TylorJHarlow">GitHub</a>
+      <a href="https://orcid.org/0009-0006-8827-1113">ORCID</a>
+      <a href="https://x.com/tylor_harlow">X</a>
+    </p>
+  </div>
+</header>
+
+<!-- Two voices go in from the left, recordings come out on the right. Drawn by voices.js -->
+<figure id="voices" data-attended="0">
+  <svg viewBox="-600 -190 1200 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Two voices reach a brain. Two electrode sites in Heschl's gyrus each follow their own voice. A site in the superior temporal gyrus follows the attended voice.">
+    <path id="in0" class="blue"/><path id="in1" class="red"/>
+    <image href="brain.svg" x="-225" y="-175" width="450" height="350"/>
+    <path class="casing" d="M75.3 29C75.3 -50 150 -90 240 -90M89.5 29C89.5 0 150 -20 240 -20M111 29C120 70 170 90 240 90"/>
+    <path class="blue" d="M75.3 29C75.3 -50 150 -90 240 -90"/><path class="red" d="M89.5 29C89.5 0 150 -20 240 -20"/>
+    <path class="attended" d="M111 29C120 70 170 90 240 90"/>
+    <path id="out0" class="blue"/><path id="out1" class="red"/>
+    <g id="sites" transform="scale(2.5)"><circle cx="30.1" cy="11.6"/><circle cx="35.8" cy="11.6"/><circle cx="44.4" cy="11.6"/></g>
+    <text x="240" y="-150">Heschl's gyrus</text>
+    <text x="240" y="30">Superior temporal gyrus</text>
+  </svg>
+  <button id="pick0" class="pick" aria-pressed="true">Voice 1</button>
+  <button id="pick1" class="pick" aria-pressed="false">Voice 2</button>
+  <button id="pause">Pause</button>
+  <figcaption>Pick a voice to attend to. The two upper recordings, from Heschl's gyrus, keep both voices. The lower one, from the superior temporal gyrus, follows your pick. Drawn on an average brain (FreeSurfer), not from patient data, after <a href="https://doi.org/10.1016/j.neuron.2019.09.007">O'Sullivan et al., 2019</a>.</figcaption>
+</figure>
+
+<!-- Research: one figure and one paragraph per topic -->
+<h2 id="research">Research</h2>
+
+<article>
+  <svg viewBox="0 0 200 146" role="img" aria-label="A slice through the left temporal lobe. One electrode passes through the superior temporal gyrus and into Heschl's gyrus">
+    <image href="slice.svg" width="200" height="126"/>
+    <text x="99" y="44">Heschl's gyrus</text><text x="160" y="54">STG</text>
+    <text x="100" y="142">one electrode, front view of a slice</text>
+  </svg>
+  <div>
+    <h3>One voice among several, recorded inside the brain</h3>
+    <p>At the Feinstein Institutes I study auditory attention with intracranial recordings (iEEG). The electrodes are in place for the patients' own epilepsy care. They show what small patches of auditory cortex do, which EEG blurs together from outside the head. In one published study with two voices at once, attention changed the response at most sites in the superior temporal gyrus (STG) and at few sites in Heschl's gyrus (<a href="https://doi.org/10.1016/j.neuron.2019.09.007">O'Sullivan et al., 2019</a>).</p>
+  </div>
+</article>
+
+<article>
+  <svg viewBox="0 0 200 110" role="img" aria-label="A background sound with three spoken digits in it">
+    <path class="grey" d="M4 52v12M10 51v14M16 54v8M22 49v18M28 48v20M34 53v10M40 54v8M46 54v8M52 55v6M82 52v12M88 47v22M118 54v8M124 51v14M154 51v14M160 52v12M166 53v10M172 51v14M178 51v14M184 50v16M190 54v8M196 50v16"/>
+    <path class="blue" d="M58 45v26M64 34v48M70 40v36M76 50v16M94 43v30M100 36v44M106 40v36M112 50v16M130 47v22M136 38v40M142 38v40M148 48v20"/>
+    <text class="digit" x="67" y="24">4</text><text class="digit" x="103" y="24">9</text><text class="digit" x="139" y="24">2</text>
+    <text x="100" y="104">three digits in background sound</text>
+  </svg>
+  <div>
+    <h3>Speech in natural background sound</h3>
+    <p>In my dissertation, the acoustic statistics of the background predicted how well listeners recalled spoken digits. They also covaried with alpha and beta activity and with the brain's response to the speech. A <a href="https://doi.org/10.64898/2026.04.23.720427">2026 preprint</a> tests a method for separating the alpha sources of the left and right hemispheres.</p>
+  </div>
+</article>
+
+<article>
+  <svg viewBox="0 0 200 110" role="img" aria-label="An alpha wave. The sound starts before the trough so that the P1 response lands near the next peak">
+    <path class="grey" d="M0 85C18 85 32 25 50 25S82 85 100 85S132 25 150 25S182 85 200 85"/>
+    <circle class="blue" cx="85" cy="73" r="5"/><circle class="red" cx="144" cy="27" r="5"/>
+    <text x="61" y="81">sound</text><text x="144" y="14">P1 response</text>
+  </svg>
+  <div>
+    <h3>Sound timed to brain rhythms</h3>
+    <p>We tracked each listener's alpha rhythm in real time and timed sounds so that the early auditory response landed near a peak or a trough of that rhythm. The two timings had opposing effects on the evoked response and on the alpha rhythm that followed (<a href="https://doi.org/10.1523/ENEURO.0511-23.2024">eNeuro, 2024</a>).</p>
+  </div>
+</article>
+
+<article>
+  <svg viewBox="0 0 200 126" role="img" aria-label="Predicted effect on memory with 95% intervals: d = 0.99 in 2013 and d = -0.39 in 2021">
+    <path class="grey" d="M20 78H190M45 42.4L165 92"/>
+    <path class="blue" d="M45 24.4V60.4"/><circle class="blue" cx="45" cy="42.4" r="5"/>
+    <path class="red" d="M165 79.8V104.3"/><circle class="red" cx="165" cy="92" r="5"/>
+    <text x="100" y="10">effect on memory, d (95% CI)</text>
+    <text x="10" y="82">0</text><text x="70" y="38">0.99</text><text x="140" y="102">−0.39</text>
+    <text x="45" y="122">2013</text><text x="165" y="122">2021</text>
+  </svg>
+  <div>
+    <h3>What replicates</h3>
+    <p>Does playing sound during deep sleep help memory? In our meta-analysis, the predicted benefit fell steadily from 2013 to 2021 and ended up reversed (<a href="https://doi.org/10.3389/frsle.2023.1082253">Frontiers in Sleep, 2023</a>). I also work on the tools of meta-analysis: effect sizes, pre-post correlations, and a <a href="https://github.com/TylorJHarlow/jMeta">Julia package</a>.</p>
+  </div>
+</article>
+
+<!-- Papers: newest first, one item per paper -->
+<h2 id="papers">Papers</h2>
+<ul>
+  <li><span>In review</span> Naturalistic distractor sound statistics jointly shape alpha and beta dynamics, evoked response potentials, and speech-in-noise task performance
+    <p><b>Harlow TJ</b>, Almotwaly L, Viswanath AM, Chrobak JJ, Read HL.</p></li>
+  <li><span>2026</span> <a href="https://doi.org/10.64898/2026.04.23.720427">Comparison scanning generalized eigendecomposition separates temporal dynamics of alpha oscillations during inhibition of spatialized acoustic distractors</a>
+    <p><b>Harlow TJ</b>, Korsu H, Almotwaly L, Corcoran MI, Cole S, Chrobak JJ, Read HL. <i>bioRxiv</i> preprint.</p></li>
+  <li><span>2024</span> <a href="https://doi.org/10.1523/ENEURO.0511-23.2024">Individualized closed-loop acoustic stimulation suggests an alpha phase dependence of sound evoked and induced brain activity measured with EEG recordings</a>
+    <p><b>Harlow TJ</b>, Marquez SM, Bressler S, Read HL. <i>eNeuro</i> 11(6), ENEURO.0511-23.2024. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11181104/">Free full text</a></p></li>
+  <li><a href="https://doi.org/10.17605/OSF.IO/HZJ4D">Extracting pre-post correlations for meta-analyses of repeated measures designs</a>
+    <p>Jané MB, <b>Harlow TJ</b>, Khu EC, Shah S, Gould AT, Veiner E, Kuo YJ, Hsu CW, Johnson BT. Preprint. <a href="https://matthewbjane.quarto.pub/pre-post-correlations/">Read online</a></p></li>
+  <li><a href="https://doi.org/10.17605/OSF.IO/D8C4G">Guide to effect sizes and confidence intervals</a>
+    <p>Jané MB, Xiao Q, Yeung SK, … <b>Harlow TJ</b>, … Feldman G (18 authors). Online book. <a href="https://matthewbjane.quarto.pub/guide-to-effect-sizes-and-confidence-intervals/">Read online</a></p></li>
+  <li><span>2023</span> <a href="https://doi.org/10.3389/frsle.2023.1082253">Memory retention following acoustic stimulation in slow-wave sleep: a meta-analytic review of replicability and measurement quality</a>
+    <p><b>Harlow TJ</b>*, Jané MB*, Read HL, Chrobak JJ. <i>Frontiers in Sleep</i> 2, 1082253. *Shared first authorship.</p></li>
+</ul>
+
+<h2 id="software">Software</h2>
+<ul>
+  <li><span>Julia</span> <a href="https://github.com/TylorJHarlow/jMeta">jMeta</a>
+    <p>Meta-analysis and meta-regression, with robust variance estimates, forest plots and funnel plots.</p></li>
+  <li><span>MATLAB</span> <a href="https://github.com/TylorJHarlow/stat">stat</a>
+    <p>Phase-amplitude coupling, permutation tests and wavelet transforms for EEG and field potentials.</p></li>
+</ul>
+
+<h2 id="talks">Talks and posters</h2>
+<ul>
+  <li><span>2025</span> Decomposition of neural oscillations during event-related potentials: methodological comparisons on biologically realistic data
+    <p>Talk. Math in the (Neuro)Sciences Workshop.</p></li>
+  <li>Alpha oscillations differentially reflect attended acoustic and distracting stimuli during naturalistic speech processing
+    <p>Poster. Society for Neuroscience, and Neuroscience at Storrs.</p></li>
+  <li>Variations in alpha oscillations and speech evoked responses with different background sound types during performance on a speech-in-noise task
+    <p>Poster. Cognitive Neuroscience Society.</p></li>
+  <li><span>2024</span> Memory retention following acoustic stimulation in slow-wave sleep: a meta-analytic review of replicability and measurement quality
+    <p>Talk. Psychological Bulletin Editorial Board Meeting.</p></li>
+  <li>Effects of speech-to-noise ratio on cognitive performance: assessing attention to speech with natural background sounds
+    <p>Poster. End-of-year event, Institute for the Brain and Cognitive Sciences.</p></li>
+  <li><span>2022</span> A precise neuromodulatory technology for phase-dependent modulation of alpha oscillations with audio stimuli
+    <p>Poster. Society for Neuroscience, and Neuroscience at Storrs.</p></li>
+</ul>
+
+<h2 id="background">Background</h2>
+<ul>
+  <li><span>2026</span> Postdoc, Human Brain Mapping Lab, Feinstein Institutes for Medical Research
+    <p>Intracranial recordings of auditory attention.</p></li>
+  <li>PhD in Neuroscience, University of Connecticut, with a graduate certificate in Cognitive Science
+    <p>Dissertation: Naturalistic auditory distractors and their acoustic statistics predict behavior and EEG during speech-in-noise perception. Advisors: Heather Read and James Chrobak.</p></li>
+  <li><span>2023</span> MS in Behavioral Neuroscience, University of Connecticut</li>
+  <li><span>2018</span> BS in Psychological Sciences, University of Connecticut</li>
+  <li><span>Teaching</span> General Psychology labs and the Sensory Neuroscience Lab, University of Connecticut
+    <p>I taught psychology labs, coordinated their teaching assistants, helped teach auditory signal processing in MATLAB, and mentored three undergraduate honors theses.</p></li>
+</ul>
+
+</body>
+</html>
